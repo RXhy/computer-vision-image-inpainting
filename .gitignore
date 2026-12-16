@@ -1,0 +1,17 @@
+# Bobot model pretrained tidak di-commit; unduh lewat scripts/download_weights.py
+weights/
+
+# Salinan awal foto dari HP (versi resmi ada di data/raw/)
+image/
+
+# Brief dari dosen
+Tugas_CPMK4_Visi_Komputer.pdf
+
+# Catatan pribadi
+CATATAN_PROGRES.md
+
+# Keluaran demo
+demo_out/
+
+__pycache__/
+.ipynb_checkpoints/
