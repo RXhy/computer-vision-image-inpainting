@@ -15,3 +15,7 @@ demo_out/
 
 __pycache__/
 .ipynb_checkpoints/
+
+# Hasil inpainting per foto (besar, bisa dibuat ulang dengan run_all.py)
+results/inpainted/
+results_sebagian/
