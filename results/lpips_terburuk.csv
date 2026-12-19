@@ -1,0 +1,25 @@
+metode,foto,kelompok,rasio,psnr_mask,ssim_mask,lpips_mask
+lama,07,Objek utama,0.4,15.26037,0.20128,0.73205
+lama,04,Objek utama,0.25,11.96081,0.50907,0.69145
+lama,16,Objek utama,0.4,11.19402,0.53726,0.64195
+lama,04,Objek utama,0.4,14.26484,0.52033,0.62774
+lama,19,Objek utama,0.4,13.4623,0.24845,0.59976
+lama,06,Objek utama,0.25,15.47681,0.62743,0.57708
+lama,05,Objek utama,0.25,17.9497,0.40631,0.56779
+lama,05,Objek utama,0.4,16.83833,0.42556,0.56628
+patch,07,Objek utama,0.4,12.43337,0.12842,0.77733
+patch,07,Objek utama,0.25,13.05404,0.12719,0.70586
+patch,04,Objek utama,0.25,11.94287,0.31696,0.6978
+patch,12,Tekstur berulang,0.4,14.0866,0.07462,0.68696
+patch,12,Tekstur berulang,0.25,13.87414,0.082,0.67877
+patch,04,Objek utama,0.4,12.08624,0.37702,0.67128
+patch,11,Objek utama,0.25,15.02833,0.26469,0.67033
+patch,05,Objek utama,0.25,12.53011,0.29849,0.66092
+telea,12,Tekstur berulang,0.4,17.06633,0.11306,1.03101
+telea,12,Tekstur berulang,0.25,16.80794,0.11229,0.98034
+telea,12,Tekstur berulang,0.1,17.4801,0.11339,0.97892
+telea,07,Objek utama,0.4,12.83428,0.22805,0.91097
+telea,22,Garis dan tepi,0.1,17.70255,0.40032,0.90163
+telea,22,Garis dan tepi,0.25,16.25006,0.43844,0.87811
+telea,22,Garis dan tepi,0.4,17.15017,0.48009,0.82988
+telea,07,Objek utama,0.25,13.28546,0.22674,0.82761

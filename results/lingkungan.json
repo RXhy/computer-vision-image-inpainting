@@ -1,0 +1,28 @@
+{
+  "perangkat": {
+    "telea": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "lama": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "patch": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics"
+  },
+  "python": "3.10.0",
+  "torch": "2.5.1+cu121",
+  "opencv": "5.1.0",
+  "numpy": "2.2.6",
+  "seed": 0,
+  "sisi_terpanjang_px": 512,
+  "ulangan_waktu": {
+    "telea": 5,
+    "lama": 5,
+    "patch": 1
+  },
+  "parameter_default": {
+    "telea": {
+      "radius": 3
+    },
+    "lama": {},
+    "patch": {
+      "patch_size": 9
+    }
+  },
+  "jumlah_foto": 25
+}
