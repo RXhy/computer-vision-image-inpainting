@@ -40,13 +40,16 @@ python scripts/download_weights.py
 python run_all.py
 python inpaint.py --image data/raw/12.jpg --ratio 0.25
 python inpaint.py --image foto.jpg --mask mask.png --method patch --patch-size 15
+python inpaint.py --image foto.jpg --mask mask.png --metrics
 ```
 
 `run_all.py` memproses semua foto di `data/raw/` dan menyimpan hasilnya di `results/`. Percobaan yang sudah selesai
 dilewati kalau dijalankan lagi; pakai `--force` untuk menghitung dari awal, atau `--only 01 12` untuk sebagian foto.
 Dengan 25 foto, dari awal butuh lebih dari satu jam karena metode patch-based berjalan di CPU.
 
-`inpaint.py` memproses satu citra dan menyimpan hasilnya di `demo_out/`. Mask: putih = area yang dihapus.
+`inpaint.py` memproses satu citra dan menyimpan hasilnya di `demo_out/`. Mask: putih = area yang dihapus;
+kalau mask yang dipakai hitam = area yang dihapus, tambahkan `--invert-mask`. `--metrics` mencetak PSNR, SSIM,
+dan LPIPS terhadap citra input dan menyimpannya di `demo_out/metrik.txt`.
 
 `notebook_inpainting.ipynb` berisi kode yang sama dengan folder `inpainting/` dalam satu file: baca foto dan mask,
 Telea, LaMa, patch-based, metrik, demo satu foto, lalu tabel dan gambar dari `results/`. Untuk mencoba foto atau
