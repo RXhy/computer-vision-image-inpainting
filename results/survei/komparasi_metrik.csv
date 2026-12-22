@@ -1,0 +1,11 @@
+soal,foto,kelompok,pilihan_responden,terbaik_psnr,sama_psnr,terbaik_ssim,sama_ssim,terbaik_lpips,sama_lpips
+1,15,Teks,lama,lama,True,lama,True,lama,True
+2,19,Objek utama,lama,lama,True,lama,True,lama,True
+3,14,Garis dan tepi,lama,telea,False,lama,True,lama,True
+4,09,Bidang polos,lama,lama,True,lama,True,lama,True
+5,23,Teks,lama,telea,False,telea,False,lama,True
+6,20,Tekstur berulang,lama,lama,True,lama,True,lama,True
+7,24,Tekstur berulang,lama,lama,True,lama,True,lama,True
+8,07,Objek utama,lama,lama,True,telea,False,lama,True
+9,08,Garis dan tepi,lama,lama,True,lama,True,lama,True
+10,03,Bidang polos,lama,lama,True,lama,True,lama,True

@@ -1,0 +1,11 @@
+soal,foto,kelompok,A,B,C
+1,15,Teks,patch,telea,lama
+2,19,Objek utama,lama,telea,patch
+3,14,Garis dan tepi,telea,lama,patch
+4,09,Bidang polos,patch,telea,lama
+5,23,Teks,telea,patch,lama
+6,20,Tekstur berulang,patch,telea,lama
+7,24,Tekstur berulang,telea,lama,patch
+8,07,Objek utama,telea,patch,lama
+9,08,Garis dan tepi,lama,patch,telea
+10,03,Bidang polos,patch,lama,telea
