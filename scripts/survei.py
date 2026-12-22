@@ -1,11 +1,14 @@
 """Bahan penilaian subyektif: gambar soal dengan urutan metode diacak, lalu penghitungan suara.
 
   python scripts/survei.py buat      # results/survei/soal_01.jpg ... + kunci.csv (jalankan setelah run_all.py)
-  python scripts/survei.py hitung jawaban.csv
+  python scripts/survei.py hitung jawaban.csv      # atau .xlsx unduhan Google Form
 
 Tiap soal menampilkan hasil tiga metode berlabel A, B, C tanpa nama metode. Kunci jangan dibagikan ke responden.
-jawaban.csv = unduhan Google Form: satu baris per responden. Kolom soal harus memuat "Soal 1", "Soal 2", dst.,
-dan isinya diawali huruf A, B, atau C.
+File jawaban = unduhan Google Form (.csv atau .xlsx): satu baris per responden. Kolom soal harus memuat "Soal 1",
+"Soal 2", dst., dan isinya diawali huruf A, B, atau C.
+
+Keluaran hitung: hasil_suara.csv (suara per soal), komparasi_metrik.csv (pilihan responden vs metode terbaik menurut
+PSNR, SSIM, dan LPIPS di soal yang sama), dan grafik_suara.png.
 """
 import random
 import re
@@ -51,7 +54,8 @@ def buat():
 
 def hitung(path):
     kunci = pd.read_csv(OUT / "kunci.csv", dtype={"foto": str}).set_index("soal")
-    jawab = pd.read_csv(path, dtype=str)
+    path = Path(path)
+    jawab = pd.read_excel(path, dtype=str) if path.suffix.lower() in (".xlsx", ".xls") else pd.read_csv(path, dtype=str)
     rows = []
     for no, k in kunci.iterrows():
         kol = [c for c in jawab.columns if re.search(rf"soal\s*0*{no}\b", c, re.I)]
@@ -70,6 +74,58 @@ def hitung(path):
     print(f"\n{len(jawab)} responden, {total.sum()} suara")
     for m in report.METHODS:
         print(f"{report.LABEL[m]:12s} {total[m]:4d} suara ({total[m] / total.sum():.0%})")
+    komparasi(df)
+    grafik(df, len(jawab))
+
+
+def komparasi(df):
+    """Metode pilihan terbanyak di tiap soal dibandingkan dengan metode terbaik menurut metrik (mask yang sama)."""
+    met = pd.read_csv(ROOT / "results" / "metrik_per_foto.csv", dtype={"foto": str}, keep_default_na=False)
+    met = met[report.is_main(met) & (met["rasio"] == RATIO)].set_index(["foto", "metode"])
+    rows = []
+    for _, r in df.iterrows():
+        suara = r[list(report.METHODS)]
+        top = suara[suara == suara.max()].index.tolist()
+        row = {"soal": r["soal"], "foto": r["foto"], "kelompok": r["kelompok"],
+               "pilihan_responden": "/".join(top) if len(top) > 1 else top[0]}
+        for k, fn in (("psnr_mask", "idxmax"), ("ssim_mask", "idxmax"), ("lpips_mask", "idxmin")):
+            best = getattr(met.loc[r["foto"]][k], fn)()
+            row[f"terbaik_{k.split('_')[0]}"] = best
+            row[f"sama_{k.split('_')[0]}"] = best in top
+        rows.append(row)
+    k = pd.DataFrame(rows)
+    k.to_csv(OUT / "komparasi_metrik.csv", index=False)
+    print()
+    print(k.to_string(index=False))
+    for m in ("psnr", "ssim", "lpips"):
+        print(f"pilihan terbanyak = terbaik menurut {m.upper():5s}: {int(k[f'sama_{m}'].sum())} dari {len(k)} soal")
+
+
+def grafik(df, n):
+    """Bar bertumpuk: bagian suara tiap metode di tiap soal, plus total."""
+    ms = list(report.METHODS)
+    tot = df[ms].sum()
+    labels = ["Total"] + [f"Soal {r.soal} · foto {r.foto} ({r.kelompok.lower()})" for r in df.itertuples()]
+    share = np.vstack([tot.values / tot.sum()] + [df.loc[i, ms].values / df.loc[i, ms].sum() for i in df.index]).astype(float)
+    fig, ax = report.plt.subplots(figsize=(9, 0.42 * len(labels) + 1.3), layout="constrained")
+    y = np.arange(len(labels))[::-1]
+    left = np.zeros(len(labels))
+    for j, m in enumerate(ms):
+        ax.barh(y, share[:, j], left=left, height=0.62, color=report.COLOR[m], label=report.LABEL[m],
+                edgecolor="white", linewidth=2)
+        for yi, l, v in zip(y, left, share[:, j]):
+            if v >= 0.09:
+                ax.text(l + v / 2, yi, f"{v:.0%}", ha="center", va="center", fontsize=8.5, color="white",
+                        fontweight="bold")
+        left += share[:, j]
+    ax.set_yticks(y, labels)
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    report.legend(fig, ax)
+    fig.suptitle(f"Pilihan hasil paling realistis ({n} responden, mask 25%)", x=0.01, ha="left", fontsize=11)
+    report.save(fig, OUT / "grafik_suara.png")
 
 
 if __name__ == "__main__":
