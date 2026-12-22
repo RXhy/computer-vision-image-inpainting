@@ -23,6 +23,7 @@ inpainting/
   metrics.py              PSNR, SSIM, LPIPS di wilayah mask dan seluruh citra
   report.py               tabel ringkasan, grid, dan grafik
 run_all.py                jalankan semua eksperimen dan buat ulang isi results/
+notebook_inpainting.ipynb seluruh kode dalam satu notebook, lengkap dengan output
 results/                  tabel (CSV) dan gambar hasil eksperimen
 results/survei/           soal kuesioner, kunci, dan hasil suara
 inpaint.py                jalankan inpainting satu citra (untuk live demo)
@@ -46,6 +47,12 @@ dilewati kalau dijalankan lagi; pakai `--force` untuk menghitung dari awal, atau
 Dengan 25 foto, dari awal butuh lebih dari satu jam karena metode patch-based berjalan di CPU.
 
 `inpaint.py` memproses satu citra dan menyimpan hasilnya di `demo_out/`. Mask: putih = area yang dihapus.
+
+`notebook_inpainting.ipynb` berisi kode yang sama dengan folder `inpainting/` dalam satu file: baca foto dan mask,
+Telea, LaMa, patch-based, metrik, demo satu foto, lalu tabel dan gambar dari `results/`. Untuk mencoba foto atau
+mask lain, ubah `FOTO`, `MASK`, `RATIO`, `RADIUS`, dan `PATCH_SIZE` di bagian demo lalu jalankan dari atas. Ada sel
+yang membandingkan hasil notebook dengan modul `inpainting/`; selisihnya 0. Bagian hasil hanya membaca isi
+`results/`, jadi jalankan `run_all.py` dulu kalau folder itu kosong. Membuka notebook butuh Jupyter atau VS Code.
 
 Eksperimen dijalankan di laptop dengan CPU Ryzen 7 8845HS dan GPU RTX 3050 6 GB. LaMa berjalan di GPU, Telea dan
 patch-based di CPU.
