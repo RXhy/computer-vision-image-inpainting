@@ -5,8 +5,9 @@
 | Alat | Claude Opus 5.5 (`claude-opus-5-5`) lewat Claude Code di VS Code |
 | Tujuan | Mengecek kesesuaian foto dengan ketentuan, memilih implementasi LaMa, menulis kerangka kode dan dokumen awal |
 | Prompt utama | "aku ada tugas baru di image_inpainting ada briefnya dan ak dah ambil fotonya, dah pas blom itu ya fotonya" |
-| Bagian dari AI | `inpainting/` (semua modul), `inpaint.py`, `scripts/download_weights.py`, draf awal `HIPOTESIS.md`, `LOGBOOK.md`, `README.md` |
-| Yang saya ubah | "" |
+| Bagian dari AI | `inpainting/` (semua modul), `inpaint.py`, `run_all.py`, `scripts/`, `notebook_inpainting.ipynb`, draf awal `HIPOTESIS.md`, `LOGBOOK.md`, `README.md`, draf slide |
+| Tidak memakai AI | Foto data, analisis kasus gagal, perbandingan hipotesis vs hasil |
+| Yang saya ubah | Menyiapkan notebook: kode yang awalnya terpisah di beberapa file .py disatukan menjadi satu notebook (penyatuannya dibantu AI). |
 
 ## Contoh saran AI yang salah atau kurang tepat
 
